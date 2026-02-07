@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Kannamma ❤️</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ffd6e0,#f8a5c2);
+  font-family:'Segoe UI',sans-serif;
+}
+
+.card{
+  background:#fff;
+  padding:35px;
+  border-radius:22px;
+  text-align:center;
+  max-width:360px;
+  box-shadow:0 15px 40px rgba(0,0,0,.2);
+}
+
+.page{ display:none; }
+.page.active{ display:block; }
+
+h1{color:#e63946;}
+p{color:#333;font-size:16px;line-height:1.6;}
+
+.photo{
+  width:100%;
+  border-radius:15px;
+  margin:15px 0;
+  box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+
+button{
+  margin:10px;
+  padding:10px 22px;
+  border:none;
+  border-radius:20px;
+  font-size:15px;
+  cursor:pointer;
+  background:#e63946;
+  color:#fff;
+}
+
+.no{
+  background:#ddd;
+  color:#333;
+}
+
+.no:disabled{
+  opacity:0.5;
+  cursor:not-allowed;
+}
+
+.heart{
+  font-size:40px;
+  animation:beat 1.2s infinite;
+}
+
+@keyframes beat{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.3);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Romantic Music -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9c0a6b4b9c.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+  <div class="heart">❤️</div>
+  <h1>My Kannamma ❤️</h1>
+  <p>I’ve planned a small surprise for you 🤍</p>
+  <button onclick="next(2)">Next 🤍</button>
+</div>
+
+<!-- PAGE 2 (PHOTO ADDED) -->
+<div id="page2" class="page">
+  <img src="page2.jpg" class="photo">
+  <p>
+    Some people slowly become the most important part of your life.<br><br>
+    <b>You became mine.</b> 🤍<br><br>
+    Do you wanna know the best memory of us? 🥹
+  </p>
+  <button onclick="next(3)">Yes 🤍</button>
+  <button class="no" onclick="tease()">No 😌</button>
+  <p id="tease"></p>
+</div>
+
+<!-- PAGE 3 (PHOTO ADDED) -->
+<div id="page3" class="page">
+  <img src="graduation.jpg" class="photo">
+  <p>
+    The day you came to my graduation… 🎓<br><br>
+    You’re not just part of my life.<br>
+    <b>You are my home.</b> ♾️<br><br>
+    <b>And I choose you. Always.</b> 💍<br><br>
+    I love you ❤️
+  </p>
+  <button onclick="next(4)">Next 🤍</button>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="page">
+  <p><b>Will you be my Valentine? 💘</b></p>
+  <button onclick="next(5)">Yes 💖</button>
+  <button class="no" onclick="sad()">No 🙄</button>
+  <p id="sad"></p>
+</div>
+
+<!-- PAGE 5 -->
+<div id="page5" class="page" style="text-align:left;">
+  <p><b>By clicking YES you agree to:</b><br><br>
+    💞 Unlimited cuddles, surprise hugs & soft kisses<br><br>
+    🍫 Random chocolates, stolen hoodies & shared desserts<br><br>
+    🤍 Listening, understanding & never invalidating your feelings<br><br>
+    🌱 Growing together dreams, struggles & everything in between<br><br>
+    ❤️ Being deeply loved by someone who’s serious about you
+  </p>
+  <button onclick="next(6)">Yes, I Agree! 💖</button>
+  <button class="no" disabled>No 🚫</button>
+</div>
+
+<!-- PAGE 6 (PHOTO ADDED) -->
+<div id="page6" class="page">
+  <img src="page6.jpg" class="photo">
+  <p>
+    From 2018 till forevermore,<br>
+    my heart has known just one truth<br>
+    it feels safest with you. 🤍<br><br>
+    You are my today,<br>
+    my calm,<br>
+    my always. ♾️<br><br>
+    Happy Valentine’s Day,<br>
+    my Kannamma ❤️
+  </p>
+  <button onclick="next(7)">Open my last surprise 🎁</button>
+</div>
+
+<!-- PAGE 7 : SLIDESHOW -->
+<div id="page7" class="page">
+  <img id="slideImage" src="slide1.jpg" class="photo">
+  <p id="slideText">This smile… my favourite view 🤍</p>
+</div>
+
+</div>
+
+<script>
+const pages=document.querySelectorAll('.page');
+const music=document.getElementById('music');
+
+const teaseMsgs=[
+  "Nice try 😌",
+  "You know you want to click Yes 🤍",
+  "Stop teasing me 🥹"
+];
+
+const sadMsgs=[
+  "That hurt 🥺",
+  "My heart is waiting 🤍",
+  "Okay asking again 😌"
+];
+
+let t=0,s=0;
+let slideIndex=0;
+let started=false;
+
+const slides=[
+  {img:"slide1.jpg", text:"This smile… my favourite view 🤍"},
+  {img:"slide2.jpg", text:"Every moment with you feels like home ♾️"},
+  {img:"slide3.jpg", text:"My safe place, my person ❤️"},
+  {img:"slide4.jpg", text:"Forever looks beautiful with you 🤍"}
+];
+
+function next(n){
+  pages.forEach(p=>p.classList.remove('active'));
+  document.getElementById('page'+n).classList.add('active');
+  music.play();
+
+  if(n===7 && !started){
+    started=true;
+    setInterval(()=>{
+      slideIndex=(slideIndex+1)%slides.length;
+      document.getElementById("slideImage").src=slides[slideIndex].img;
+      document.getElementById("slideText").innerText=slides[slideIndex].text;
+    },2500);
+  }
+}
+
+function tease(){
+  document.getElementById("tease").innerText=teaseMsgs[t++%teaseMsgs.length];
+}
+
+function sad(){
+  document.getElementById("sad").innerText=sadMsgs[s++%sadMsgs.length];
+}
+</script>
+
+</body>
+</html>
